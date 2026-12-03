@@ -13,7 +13,6 @@ jobs:
       pull-requests: write
     # Not gated on workflow_run.event: Dependabot branches run CI as 'push'.
     # The reusable workflow's author check is the real gate.
-    # Build never runs on PRs, so only Validate is watched.
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
       (github.event.workflow_run.actor.login == 'dependabot[bot]' ||
