@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # End-to-end check against NordVPN's real service: login, connect over each
-# protocol, Meshnet. The smoke test only proves the container boots, so
+# protocol, post-quantum, Meshnet. The smoke test only proves the container boots, so
 # anything that breaks on connect (removed CLI verbs, missing helper
 # binaries, sysctl writes) only shows up here.
 #
@@ -60,15 +60,19 @@ run_case() {
     exit 1
   fi
   [ "$label" != meshnet ] || purge_stale_meshnet "ci-${GITHUB_RUN_ID:-local}"
+  grep -E "$want" <<< "$state" # show which line satisfied the case
   echo "ok"
   echo "::endgroup::"
   cleanup
 }
 
+# The client refuses openvpn_* and Meshnet while post-quantum is on (its default).
 run_case "nordlynx" "Protocol: NordLynx" -e NORDVPN_CONNECT=Netherlands
+run_case "post_quantum" "Post-quantum VPN: enabled" \
+  -e NORDVPN_SET="protocol nordlynx; post-quantum on" -e NORDVPN_CONNECT=Netherlands
 run_case "openvpn_udp" "Protocol: OpenVPN \(UDP\)" \
-  -e NORDVPN_SET="protocol openvpn_udp" -e NORDVPN_CONNECT=Netherlands
+  -e NORDVPN_SET="post-quantum off; protocol openvpn_udp" -e NORDVPN_CONNECT=Netherlands
 run_case "openvpn_tcp" "Protocol: OpenVPN \(TCP\)" \
-  -e NORDVPN_SET="protocol openvpn_tcp" -e NORDVPN_CONNECT=Germany
+  -e NORDVPN_SET="post-quantum off; protocol openvpn_tcp" -e NORDVPN_CONNECT=Germany
 run_case "meshnet" "Meshnet: enabled" \
-  -e NORDVPN_MESHNET=on -e NORDVPN_NICKNAME="ci-${GITHUB_RUN_ID:-local}"
+  -e NORDVPN_SET="post-quantum off" -e NORDVPN_MESHNET=on -e NORDVPN_NICKNAME="ci-${GITHUB_RUN_ID:-local}"
