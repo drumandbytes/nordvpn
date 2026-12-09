@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.20](https://github.com/drumandbytes/nordvpn/compare/v1.2.19...v1.2.20) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** upstream inputs changed (client 6.2.0) ([641f1e2](https://github.com/drumandbytes/nordvpn/commit/641f1e2cbebbc49c90a0ca8686cce6c74208e0cc))
+
 ## [1.2.19](https://github.com/drumandbytes/nordvpn/compare/v1.2.18...v1.2.19) (2026-12-06)
 
 
