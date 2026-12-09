@@ -73,6 +73,7 @@ docker run -d \
   --cap-add=NET_ADMIN --cap-add=NET_RAW \
   --device=/dev/net/tun \
   -e NORDVPN_TOKEN=<your access token> \
+  -e NORDVPN_SET="post-quantum off" \
   -e NORDVPN_MESHNET=on \
   -e NORDVPN_NICKNAME=my-device \
   ghcr.io/drumandbytes/nordvpn:latest
@@ -90,7 +91,7 @@ Generate an access token: NordVPN account → Meshnet (or VPN) → Manual setup 
 | `NORDVPN_NICKNAME` | Sets this device's Meshnet nickname (`nordvpn meshnet set nickname`). Only applies when `NORDVPN_MESHNET=on`. Without one, every restart can show up as a new device unless state is persisted. |
 | `NORDVPN_FIREWALL` | `on` or `off`. Unset by default, which leaves the client's own default behavior alone. If you're using `NORDVPN_MESHNET=on` **without** `NORDVPN_CONNECT` (Meshnet only, no VPN exit server), you probably want this set to `off` explicitly, since the killswitch otherwise blocks the container's normal non-tunnel traffic. |
 | `NORDVPN_LOG_LEVEL` | `debug`, `info` (default), `warn`, or `error`. `nordvpnd` defaults to its most verbose (`debug`) when it can't find a log-level file to read, which is always true on a fresh container; this just writes one before starting the daemon. |
-| `NORDVPN_SET` | `;`-separated settings, each passed to `nordvpn set`: e.g. `killswitch on; protocol nordlynx; post-quantum on`. Anything `nordvpn set` accepts works (client 6.0 removed `technology` and `obfuscate`: use `protocol nordlynx\|openvpn_udp\|openvpn_tcp\|nordwhisper`). Applied after login and before `NORDVPN_CONNECT`. |
+| `NORDVPN_SET` | `;`-separated settings, each passed to `nordvpn set`: e.g. `killswitch on; protocol nordlynx; post-quantum on`. Anything `nordvpn set` accepts works (client 6.0 removed `technology` and `obfuscate`: use `protocol nordlynx\|openvpn_udp\|openvpn_tcp\|nordwhisper`). Applied after login and before `NORDVPN_CONNECT`. Client 6.x enables post-quantum by default. It works only with standard NordLynx servers, and the `openvpn_*` protocols and Meshnet refuse to run while it is on, so set `post-quantum off` first (the entrypoint warns if Meshnet is requested while it is still on). |
 | `NORDVPN_ALLOWLIST` | `;`-separated entries, each passed to `nordvpn allowlist add`: e.g. `subnet 10.244.0.0/16; port 8080`. Applied **before** `NORDVPN_SET`, so a kill switch never cuts off what you allowlist. Replaces the whole allowlist each start (set it empty to clear); unset leaves it alone. |
 
 ### Persisting device/session identity
