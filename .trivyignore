@@ -1,4 +1,4 @@
-# libssl3t64 3.5.9 in gcr.io/distroless/base-debian13; fixed in 3.5.10 once the base rebuilds.
-# QUIC DoS in OpenSSL, not reachable here (no QUIC server). Time-boxed: drop when the base catches up.
-CVE-2026-107494 exp:2026-12-18
-CVE-2026-124709 exp:2026-12-18
+# libc6 2.41-12+deb13u5 in gcr.io/distroless/base-debian13; fixed in deb13u6 once the base rebuilds.
+# OUTPUT_CHARSET is not sanitized; the container's environment is operator-controlled, not attacker-controlled.
+# Time-boxed: drop when the base catches up.
+CVE-2026-136270 exp:2026-12-23
