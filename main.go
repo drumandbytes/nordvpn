@@ -164,6 +164,10 @@ func run() {
 	}
 
 	if os.Getenv("NORDVPN_MESHNET") == "on" {
+		// client 6.x defaults post-quantum on, and the daemon refuses Meshnet while it is
+		if cliOutputContains("settings", "post-quantum vpn: enabled") {
+			fmt.Fprintln(os.Stderr, `warning: post-quantum VPN is on and can't run with Meshnet; set NORDVPN_SET="post-quantum off" or enabling meshnet will fail`)
+		}
 		runCLI("enabling meshnet failed", "set", "meshnet", "on")
 		if nick := os.Getenv("NORDVPN_NICKNAME"); nick != "" {
 			setNicknameRetry(nick, 6, 5*time.Second)
